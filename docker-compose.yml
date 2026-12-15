@@ -3,11 +3,7 @@ services:
     image: nginx:1.27-alpine
     container_name: conr-laywear
     restart: unless-stopped
-    command: >
-      sh -c "rm -rf /usr/share/nginx/html/* &&
-             wget -qO- https://codeload.github.com/johncyongco/conr-laywear/tar.gz/refs/heads/main
-             | tar xz --strip-components=1 -C /usr/share/nginx/html &&
-             exec nginx -g 'daemon off;'"
+    command: ["sh", "-c", "rm -rf /usr/share/nginx/html/* && wget -qO /tmp/s.tgz https://codeload.github.com/johncyongco/conr-laywear/tar.gz/refs/heads/main && tar xzf /tmp/s.tgz --strip-components=1 -C /usr/share/nginx/html && rm -f /usr/share/nginx/html/docker-compose.yml && exec nginx -g 'daemon off;'"]
     networks:
       - traefik
     labels:
