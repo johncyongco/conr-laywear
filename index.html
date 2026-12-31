@@ -95,7 +95,7 @@ header nav{display:flex;gap:clamp(12px,2.4vw,34px)}
 .cols h2{font-size:44px;margin-bottom:22px}
 .cm a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;text-decoration:none;color:inherit}
 .cm a:hover{text-decoration:underline;text-underline-offset:4px}.cm a[aria-current]{font-weight:800}
-.cm a:nth-child(n+9){color:#55576B}.cm a:nth-child(9){margin-top:18px}
+.cm a:nth-last-child(-n+2){color:#55576B}.cm a:nth-last-child(2){margin-top:18px}
 .cs{display:none}
 .ci{margin-bottom:28px;min-height:44px}.ci h3{font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05}.ci p{max-width:620px;margin-top:10px}
 .cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(12px,1.4vw,20px)}.cg.ov{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -154,6 +154,8 @@ footer{background:var(--ink);color:#fff;padding:26px var(--pad);display:flex;fle
 .fl{display:flex;align-items:center;gap:16px}footer nav{display:flex;flex-wrap:wrap;gap:0 22px}footer a{padding:8px 0}
 footer :focus-visible{outline-color:#fff}
 
+.hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important}.nf small{display:block;width:100%}
+.in2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-top:22px;border-top:2px solid #1A1B2E}.in2 label{width:100%;font-size:24px;font-weight:700}.in2 input:not(.hp){flex:1 1 230px;min-width:0;font:inherit;color:inherit;padding:12px 14px;border:2px solid #1A1B2E;background:#fff;border-radius:0}.in2 p{width:100%;margin:0;font-weight:700}.in2 p:empty{display:none}
 dialog{border:0;padding:0;color:var(--ink);background:#fff}
 dialog::backdrop{background:rgba(26,27,46,.62)}
 .x{position:absolute;top:12px;right:12px;width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;z-index:2}
@@ -221,7 +223,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
   <div><h2>Christ Our New Reality</h2>
   <p class="lead"><strong>That is what CONR stands for.</strong> It expresses a life shaped by Christ: our identity, our choices, and the way we love others.</p>
   <p>This reality is lived in ordinary days: in our work, relationships, prayer, and the way we treat others. Our clothing is an expression of the faith we seek to live.</p>
-  <p>Through the Pilgrim Collection, The Beloved Mentality, and our signature apparel, CONR gives that faith a visible form. A reminder to put on Christ and carry His love into the world.</p>
+  <p>Through The Beloved Mentality and our signature apparel, CONR gives that faith a visible form. A reminder to put on Christ and carry His love into the world.</p>
   <a class="pill" href="#shop" style="align-self:flex-start">Start with your pieces</a></div>
 </section>
 
@@ -230,7 +232,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
   <div class="bx" id="sent">
     <h2>Now go, you are sent</h2>
     <p class="lead">Mass ends at the door, and the mission starts there. We make clothes for that walk.</p>
-    <form id="nf"><label for="em">Get one message when the seals are ready</label><input id="em" type="email" required autocomplete="email" placeholder="Your email"><button class="pill">Notify me</button><p id="ok" role="status"></p></form>
+    <form id="nf" class="nf"><label for="em">Get a message when new pieces are ready</label><input id="em" name="email" type="email" required autocomplete="email" placeholder="Your email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="pill">Notify me</button><p id="ok" role="status"></p><small>We only use your email to tell you about CONR pieces. Ask us anytime and we’ll remove it.</small></form>
   </div>
 </section>
 </main>
@@ -317,7 +319,7 @@ wins.forEach((b,i)=>b.onclick=()=>i===st.sel?meaning():pick(i));
 const show=d=>{d.showModal();d.scrollTop=0;document.body.classList.add('lock')};
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>document.body.classList.remove('lock'));d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}else if(e.target.closest('.x'))d.close()}});
 function meaning(){const x=SEALS[st.sel],k=x.f==='katholikos';
- $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><img src="img/seal-${x.v||x.f}.jpg" alt="${x.n} shirt, front and back"><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${x.r}</b>, coming soon</p><p class="gr" lang="el">${x.g}</p><p class="lead">“${x.e.replace(' St. Ignatius of Antioch','')}”${k?' St. Ignatius of Antioch':''}</p><p class="jp" lang="ja">${x.j}</p><p>${x.m}</p><div class="two"><div><b>What the seal shows</b><p>${x.s}</p></div><div><b>What it means for us</b><p>${x.u}</p></div></div></div>`;
+ $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><img src="img/seal-${x.v||x.f}.jpg" alt="${x.n} shirt, front and back"><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${x.r}</b>, coming soon</p><p class="gr" lang="el">${x.g}</p><p class="lead">“${x.e.replace(' St. Ignatius of Antioch','')}”${k?' St. Ignatius of Antioch':''}</p><p class="jp" lang="ja">${x.j}</p><p>${x.m}</p><div class="two"><div><b>What the seal shows</b><p>${x.s}</p></div><div><b>What it means for us</b><p>${x.u}</p></div></div>${waitForm('The Seven Seals: '+x.n)}</div>`;
  show($('#seal'))}
 /* ---------- season ---------- */
 const NAMES=['advent','christmas','lent','easter','pentecost','ordinary'];
@@ -357,9 +359,13 @@ $('#openBag').onclick=()=>show($('#bag'));
 $('#co').onclick=()=>$('#coMsg').textContent=bag.length?'Reserved on this device. We’ll open checkout soon.':'Add a piece first.';
 /* ---------- the rest ---------- */
 
-$('#nf').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Thank you! Sign-ups aren’t open yet, so we haven’t saved your email. Please follow CONR for the date.'};
+const waitForm=item=>`<form class="nf in2" data-item="${item}"><label for="em2">Tell me when it’s ready</label><input id="em2" name="email" type="email" required autocomplete="email" placeholder="Your email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="pill">Notify me</button><p role="status"></p><small>We only use your email to tell you about CONR pieces. Ask us anytime and we’ll remove it.</small></form>`;
+document.addEventListener('submit',async e=>{const f=e.target.closest('.nf');if(!f)return;e.preventDefault();const p=f.querySelector('[role=status]'),b=f.querySelector('button'),item=f.dataset.item||'All new pieces';b.disabled=true;p.textContent='Saving…';
+ let c=0;try{c=(await fetch('/api/notify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,website:f.website.value,item}),signal:AbortSignal.timeout(12000)})).status}catch(x){}
+ b.disabled=false;if(c===200){f.email.value='';p.textContent=f.dataset.item?'You’re on the list. We’ll message you when it’s ready.':'You’re on the list. We’ll message you when new pieces are ready.'}else p.textContent=c===400?'Please check your email address and try again.':c===429?'Too many tries. Please wait an hour and try again.':'That didn’t save. Please try again in a minute.'});
 
 /* ---------- browse the collections ---------- */
+const HIDE=['pilgrim']; /* take a name out of this list to show that collection again */
 const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your bag.','m-required-wornback','50% 25%'],
 ['seals','The Seven Seals','Seven tees, each with a brush-painted seal made from its Greek verse.','cut-christ-white','ct'],
 ['upperwear','Signature Upperwear','Yes, peace, the way. Outer layers in linen-look cloth, each with a small cross.','m-fiat','50% 10%'],
@@ -367,7 +373,7 @@ const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your
 ['pilgrim','Pilgrim Collection','For the long road: scripture on the back, a small cross on the chest.','m-oldman','50% 25%'],
 ['beloved','The Beloved Mentality','The Good Shepherd holds the lamb close, because it is his.','m-beloved-worn','50% 10%'],
 ['bandanas','Bandanas','Tie it on. One for each of the seven seals, then CVNNT and DGNTY.','m-cvnnt','50% 20%'],
-['all','Everything','','',''],['soon','Coming soon','Everything we are still making.','','']];
+['all','Everything','','',''],['soon','Coming soon','Everything we are still making.','','']].filter(c=>!HIDE.includes(c[0]));
 const I=(c,n,d,p,o={})=>({c,n,d,p:[].concat(p),...o});
 const ITEMS=[I('ready','Required*','Classic tee, white, ₱650','m-required-wornback',{t:0,o:'50% 25%'}),I('beloved','The Beloved Mentality','Oversized tee, ivory, ₱750','m-beloved-worn',{t:1,o:'50% 10%'}),
 ...SEALS.map((x,i)=>I('seals',x.n,x.r,'cut-'+(x.v||x.f),{s:i,o:'ct'})),
@@ -377,7 +383,7 @@ I('pilgrim','Put Off the Old Man','Ephesians 4:22, black','m-oldman',{o:'50% 25%
 I('pilgrim','Never Look Back','The trail, olive','f-nlb-green'),I('pilgrim','The Narrow Way','Matthew 7:14, black','f-narrow'),I('pilgrim','He Bled for You','Isaiah 53:5, black','f-bled'),I('pilgrim','No Return','Out of the cave, black','f-noreturn'),I('pilgrim','Give No Room to Lust','Hebrews 12:1, terracotta','f-lust'),I('pilgrim','Never Look Back','The plough, Luke 9:62, ivory','f-nlb-plough'),I('pilgrim','The Card of No Return','Luke 9:62, olive','f-card'),I('pilgrim','Repent and Be Saved','John 16:24, burgundy','f-repent'),I('pilgrim','Please Pray for Me','I’m desperate for heaven, black','f-pray'),I('pilgrim','Choose Wisely','Quote tee, black','f-augustine'),
 I('beloved','Sacred Heart','Tee, black','f-sacred-heart'),I('beloved','Emmaus','Tee, burgundy','f-emmaus'),
 ...SEALS.map((x,i)=>I('bandanas',x.n,x.r+', '+['white and red','deep blue','sky blue','wine red','gold','green','midnight'][i],'b-seal-'+x.f,{o:'bd',m:'The brush seal inside a rose window, with its Greek verse around the edge. '+x.u})),
-I('bandanas','CVNNT','Genesis 9:13',['b-prism','m-cvnnt'],{w:1,th:'m-cvnnt',m:'The covenant God made with Noah. A small ark sits under the rainbow, His sign that the promise still stands.'}),I('bandanas','DGNTY','Genesis 1:27','b-dgnty',{o:'19% 50%',m:'The dignity of the body. We are made in the image of God, so every body is worth honour.'})];
+I('bandanas','CVNNT','Genesis 9:13',['b-prism','m-cvnnt'],{w:1,th:'m-cvnnt',m:'The covenant God made with Noah. A small ark sits under the rainbow, His sign that the promise still stands.'}),I('bandanas','DGNTY','Genesis 1:27','b-dgnty',{o:'19% 50%',m:'The dignity of the body. We are made in the image of God, so every body is worth honour.'})].filter(x=>!HIDE.includes(x.c));
 const src=p=>`img/${p}.${p.startsWith('cut')?'webp':'jpg'}`,open1=x=>x.t!==undefined;
 const list=k=>ITEMS.filter(x=>k==='all'||(k==='ready'?open1(x):k==='soon'?!open1(x):x.c===k));
 const pimg=(p,o)=>`<img src="${src(p)}" alt="" loading="lazy" ${o==='ct'||o==='bd'?`class="${o}"`:`style="object-position:${o||'50% 15%'}"`}>`;
@@ -389,11 +395,11 @@ const browse=k=>{const c=COL.find(q=>q[0]===k),L=c?list(k):[];
  $('#ci').innerHTML=c?`<h3>${c[1]}</h3><p>${c[2]} ${L.length} item${L.length>1?'s':''}.</p>`:'<h3>Find your piece</h3>';
  $('#cg').className='cg'+(c?'':' ov');
  $('#cg').innerHTML=c?L.map(x=>`<button type="button" class="pc" data-x="${ITEMS.indexOf(x)}"><span class="pi">${pimg(x.th||x.p[0],x.o)}${tag(open1(x))}</span><b>${x.n}</b><span>${x.d}</span></button>`).join('')
- :COL.slice(0,8).map(q=>{const l=list(q[0]);return`<a class="pc" href="#${q[0]}"><span class="pi">${q[3]?pimg(q[3],q[4]):pimg('m-via-sand','50% 10%')}${q[0]==='all'?'':tag(l.some(open1))}</span><b>${q[1]}</b><span>${l.length} items</span></a>`}).join('')};
+ :COL.filter(c=>c[0]!=='soon').map(q=>{const l=list(q[0]);return`<a class="pc" href="#${q[0]}"><span class="pi">${q[3]?pimg(q[3],q[4]):pimg('m-via-sand','50% 10%')}${q[0]==='all'?'':tag(l.some(open1))}</span><b>${q[1]}</b><span>${l.length} items</span></a>`}).join('')};
 $('#cg').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=ITEMS[b.dataset.x];
  if(open1(x)){st.tee=x.t;st.side=P[x.t].v[1][0]==='wornback'?'wornback':'worn';shop();location.hash='shop';$('#shop').scrollIntoView();return}
  if(x.s!==undefined){st.sel=x.s;glass();cur();meaning();return}
- $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><div class="gal n${x.p.length}${x.w?' st':''}">${x.p.map(p=>`<img src="${src(p)}" alt="${x.n}, ${x.d}">`).join('')}</div><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${COL.find(c=>c[0]===x.c)[1]}</b>, coming soon</p><p class="lead">${x.d}</p>${x.m?`<p>${x.m}</p>`:''}</div>`;show($('#seal'))};
+ $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><div class="gal n${x.p.length}${x.w?' st':''}">${x.p.map(p=>`<img src="${src(p)}" alt="${x.n}, ${x.d}">`).join('')}</div><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${COL.find(c=>c[0]===x.c)[1]}</b>, coming soon</p><p class="lead">${x.d}</p>${x.m?`<p>${x.m}</p>`:''}${waitForm(COL.find(c=>c[0]===x.c)[1]+': '+x.n+', '+x.d)}</div>`;show($('#seal'))};
 const route=()=>{const k=location.hash.slice(1);if(k==='collections'||COL.some(c=>c[0]===k)){browse(k);$('#collections').scrollIntoView();return 1}};
 $('#cs').onchange=e=>location.hash=e.target.value;
 addEventListener('hashchange',route);
