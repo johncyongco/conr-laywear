@@ -365,7 +365,7 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('.nf');if(
  b.disabled=false;if(c===200){f.email.value='';p.textContent=f.dataset.item?'You’re on the list. We’ll message you when it’s ready.':'You’re on the list. We’ll message you when new pieces are ready.'}else p.textContent=c===400?'Please check your email address and try again.':c===429?'Too many tries. Please wait an hour and try again.':'That didn’t save. Please try again in a minute.'});
 
 /* ---------- browse the collections ---------- */
-const HIDE=['pilgrim','Sacred Heart','Emmaus']; /* collections or items hidden for now: take a name out to show it again */
+const HIDE=['pilgrim','upperwear','Sacred Heart','Emmaus']; /* collections or items hidden for now: take a name out to show it again */
 const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your bag.','m-required-wornback','50% 25%'],
 ['seals','The Seven Seals','Seven tees, each with a brush-painted seal made from its Greek verse.','cut-christ-white','ct'],
 ['upperwear','Signature Upperwear','Yes, peace, the way. Outer layers in linen-look cloth, each with a small cross.','m-fiat','50% 10%'],
@@ -395,7 +395,7 @@ const browse=k=>{const c=COL.find(q=>q[0]===k),L=c?list(k):[];
  $('#ci').innerHTML=c?`<h3>${c[1]}</h3><p>${c[2]} ${L.length} item${L.length>1?'s':''}.</p>`:'<h3>Find your piece</h3>';
  $('#cg').className='cg'+(c?'':' ov');
  $('#cg').innerHTML=c?L.map(x=>`<button type="button" class="pc" data-x="${ITEMS.indexOf(x)}"><span class="pi">${pimg(x.th||x.p[0],x.o)}${tag(open1(x))}</span><b>${x.n}</b><span>${x.d}</span></button>`).join('')
- :COL.filter(c=>c[0]!=='soon').map(q=>{const l=list(q[0]);return`<a class="pc" href="#${q[0]}"><span class="pi">${q[3]?pimg(q[3],q[4]):pimg('m-via-sand','50% 10%')}${q[0]==='all'?'':tag(l.some(open1))}</span><b>${q[1]}</b><span>${l.length} item${l.length>1?'s':''}</span></a>`}).join('')};
+ :COL.filter(c=>c[0]!=='soon').map(q=>{const l=list(q[0]);return`<a class="pc" href="#${q[0]}"><span class="pi">${q[3]?pimg(q[3],q[4]):pimg('m-required-worn','50% 10%')}${q[0]==='all'?'':tag(l.some(open1))}</span><b>${q[1]}</b><span>${l.length} item${l.length>1?'s':''}</span></a>`}).join('')};
 $('#cg').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=ITEMS[b.dataset.x];
  if(open1(x)){st.tee=x.t;st.side=P[x.t].v[1][0]==='wornback'?'wornback':'worn';shop();location.hash='shop';$('#shop').scrollIntoView();return}
  if(x.s!==undefined){st.sel=x.s;glass();cur();meaning();return}
