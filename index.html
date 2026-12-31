@@ -13,9 +13,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<meta name="claude:search" content="Storefront for CONR: Laywear, a faith apparel label with the tagline Expressions of Faith. Shoppers view two available tees, Required and The Beloved Mentality, flip front and back, pick a size and add to a bag, while other designs are listed as coming soon. Dark olive and ivory clothing-brand site, like a small streetwear shop.">
+<meta name="claude:search" content="Storefront for CONR: Laywear, a faith apparel label with the tagline Expressions of Faith. Shoppers view two available tees, Required and The Beloved Mentality, flip front and back, pick a size and add to a bag, while other designs, including The Seven Seals, brush-painted Greek monograms with their meanings, are listed as coming soon. Dark olive and ivory clothing-brand site, like a small streetwear shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=EB+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=EB+Garamond:ital,wght@0,500;1,500;1,600&family=Yuji+Boku&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2eee3,#131513);--ink:light-dark(#1b1d19,#ece7da);--mut:light-dark(#5d6155,#a3a593);--ol:#3f4532;--oll:light-dark(#e3e0d1,#1e211b);--card:light-dark(#fbf9f3,#1a1c18);--line:light-dark(#d7d2c2,#2c2f28);--red:#e3262c;--iv:#ece6d4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,7 +56,7 @@ nav a:hover{color:#fff}
 <header>
   <div class="wrap">
     <a class="logo" href="#top"><b>CONR</b><small>Laywear</small></a>
-    <nav><a href="#shop">Shop</a><a href="#required">Required*</a><a href="#beloved">The Beloved</a><a href="#soon">Coming soon</a><a href="#about">About</a></nav>
+    <nav><a href="#shop">Shop</a><a href="#required">Required*</a><a href="#beloved">The Beloved</a><a href="#seven-seals">The Seven Seals</a><a href="#soon">Coming soon</a><a href="#about">About</a></nav>
     <button class="bagbtn" id="openBag" aria-label="Open bag">Bag <span id="count">0</span></button>
   </div>
 </header>
@@ -220,6 +220,25 @@ nav a:hover{color:#fff}
 .soon .t{padding:14px 16px}
 .soon .t b{display:block;font-size:16px}
 .soon .t span{font-size:13px;color:var(--mut)}
+.seal{font:inherit;color:inherit;text-align:left;padding:0;width:100%;display:block;cursor:pointer}
+.seal .ph{aspect-ratio:1/1}
+.seal .ph img{object-position:100% 50%;filter:none;transform:scale(1.08);transform-origin:72% 45%;transition:transform .5s}
+.seal:hover .ph img{transform:scale(1.11)}
+.seal .t em{display:block;font-style:normal;font-size:13px;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+#seven-seals{scroll-margin-top:84px}
+#sealbox{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:4px;background:var(--card);color:var(--ink);overflow:auto}
+#sealbox::backdrop{background:#000b}
+#sealbox img{display:block;width:100%;aspect-ratio:1600/857;object-fit:cover}
+#sealbox .x{position:absolute;right:10px;top:10px;background:#131513;color:#ece7da;border-radius:50%;z-index:1;font-size:18px}
+#sealbox .in{padding:clamp(20px,4vw,36px)}
+#sealbox h3{font-size:clamp(26px,4vw,34px)}
+#sealbox .rf{color:var(--mut);margin:6px 0 18px}
+#sealbox .gr{font:500 clamp(22px,4vw,30px)/1.25 "EB Garamond",Georgia,serif;margin:0}
+#sealbox .jp{font:clamp(20px,3.4vw,25px)/1.5 "Yuji Boku","Hiragino Mincho ProN",serif;margin:12px 0 0}
+#sealbox .jm{color:var(--mut);font-size:14px;margin:2px 0 0}
+#sealbox .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+#sealbox .two b{display:block;margin-bottom:4px}
+#sealbox .two p{margin:0;color:var(--mut)}
 .notify{margin-top:48px;background:var(--oll);border-radius:4px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .notify h3{font-size:28px}
 .notify p{margin:8px 0 0;color:var(--mut)}
@@ -300,6 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .bag .sum{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
 .bag .bot small{color:var(--mut)}
 </style>
+<dialog id="sealbox" aria-labelledby="sealname"></dialog>
 <div class="scrim" id="scrim"></div>
 <aside class="bag" id="bag" role="dialog" aria-modal="true" aria-label="Your bag" inert>
   <div class="top"><h3>Your bag</h3><button class="x" id="closeBag" aria-label="Close bag">✕</button></div>
@@ -314,7 +334,17 @@ const P=[
  {id:'tbm',name:'The Beloved Mentality',sub:'Oversized tee · Ivory',price:750,tag:'New',front:'img/beloved-front.jpg',back:'img/beloved-back.jpg',d:'TBM CONR monogram on the chest. The Good Shepherd with ἀγαπητοί, "Identity Lived and Shared," on the back.'}
 ];
 const S=['XS','S','M','L','XL','2XL'];
+const SEALS=[
+ {f:'christ',n:'To Live Is Christ',r:'Philippians 1:21',g:'ἐμοὶ γὰρ τὸ ζῆν Χριστός',e:'For to me, to live is Christ',j:'生きがい<br>生きるとはキリスト',m:'Ikigai: what makes life worth living. To live is Christ.',s:'Zeta, for “to live”, is painted first. One red stroke turns it into chi, for “Christ”. Together they form an hourglass: the time we are given, with Him at the centre.',u:'Christ is not one part of life. He is the reason for it. Paul wrote this in chains, so it is a purpose nothing can take away.'},
+ {f:'world',n:'Not of This World',r:'John 18:36',g:'οὐκ ἐκ τοῦ κόσμου τούτου',e:'Not of this world',j:'この世に属さず',m:'Not belonging to this world.',s:'The circle is the world. Two taus make a cross rising out of it, and its stem never touches the bottom: in the world, but not resting on it.',u:'We live, work and love people here, but our home and our King are elsewhere. Set apart, then sent.'},
+ {f:'grace',n:'Hail, Full of Grace',r:'Luke 1:28',g:'χαῖρε, κεχαριτωμένη, ὁ κύριος μετὰ σοῦ',e:'Hail, full of grace, the Lord is with you',j:'恵みに満ちた方<br>主はあなたとともに',m:'You who are full of grace. The Lord is with you.',s:'A figure of Mary. The circle is her halo with a star inside, and mu is her mantle. The long stem of kappa, for “Lord”, comes down to rest at her heart.',u:'Before Mary did anything, she was graced. God’s gift comes first, and our yes is the answer.'},
+ {f:'whatever',n:'Do Whatever He Tells You',r:'John 2:5',g:'ὅ τι ἂν λέγῃ ὑμῖν, ποιήσατε',e:'Do whatever he tells you',j:'何でもこの人の<br>言うとおりにしてください',m:'Please do whatever this person says.',s:'Upsilon, for “you”, is an open cup. Above it is a host marked with a cross. It all stands on pi, for “do”, drawn as a table.',u:'Mary’s last recorded words in the Gospels point away from herself and to Jesus. The servants obeyed, and water became wine.'},
+ {f:'sun',n:'Clothed with the Sun',r:'Revelation 12:1',g:'γυνὴ περιβεβλημένη τὸν ἥλιον',e:'A woman clothed with the sun',j:'一人の女が<br>身に太陽をまとい',m:'A woman clothed with the sun.',s:'Four letters fit inside her robe. The red circle is the sun, the crescent under her feet is sigma for “moon”, and twelve stars crown her.',u:'Catholics see Mary here, and also the Church. The light she wears is God’s own, and He wants to give it to us.'},
+ {f:'one',n:'That They May Be One',r:'John 17:11',g:'ἵνα ὦσιν ἓν καθὼς ἡμεῖς',e:'That they may be one as we are',j:'わたしたちのように<br>彼らも一つとなるため',m:'So that they too may be one, like us.',s:'Omega is the great circle. On top, eta, for “we”, is two posts joined by one beam: the Father and the Son. Where the beam crosses the stem, a cross appears.',u:'Our unity is not just getting along. It should look like the love of the Father and the Son.'},
+ {f:'katholikos',n:'Katholikos',r:'According to the whole',g:'καθολικός',e:'Wherever Christ Jesus is, there is the Catholic Church. St. Ignatius of Antioch',j:'聖なる普遍の教会',m:'The holy catholic Church.',s:'All nine letters are inside. The circle is closed: the whole. The main lines meet at one centre, where the cross stands, and alpha rises like a church roof.',u:'A Church for everyone, everywhere, with nothing of Christ left out. No one is too far away to belong.'}
+];
 const C=[
+ {id:'seven-seals',n:'The Seven Seals',s:'Greek seals · Black and white',b:['img/seal-christ.jpg','Seven verses, seven seals','The letters of each Greek phrase are joined into one brush-painted seal. Tap a shirt to see the front, the back and what it means.'],seals:1,items:SEALS},
  {n:'The Pilgrim Collection',s:'Graphic tees',b:['img/model-pilgrim.jpg','Put Off the Old Man','Scripture-led graphic tees for the long road. Bold backs, a small cross on the chest.'],items:[['Never Look Back','Graphic tee · Olive','nlb-green'],['Never Look Back (Plough)','Graphic tee · Ivory','nlb-plough'],['Never Look Back','Graphic tee · Gold','nlb-gold'],['The Narrow Way','Graphic tee · Black','narrow-way'],['No Return','Graphic tee · Black','no-return'],['Put Off the Old Man','Graphic tee · Black','old-man'],['Repent and Be Saved','Graphic tee · Burgundy','repent'],['One Body','Graphic tee · Black','my-body']]},
  {n:'The Beloved Mentality',s:'More colorways',items:[['Sacred Heart','Minimal tee · Black','sacred-heart'],['Emmaus','Minimal tee · Burgundy','emmaus']]},
  {n:'Signature Upperwear',s:'Outer layers',b:['img/model-fiat.jpg','Everyday, sacred simplicity','Three outer layers cut from linen-look cloth, each with a small stitched cross.'],tall:1,items:[['FIAT','Wrap overshirt · Ivory','fiat'],['PAX','Open-front jacket · Charcoal','pax'],['VIA','Short sleeve pullover · Olive','via']]}
@@ -361,7 +391,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 $('#co').onclick=()=>{$('#coMsg').textContent=bag.length?'Reserved on this device. We\'ll open checkout soon.':'Add a piece first.'};
 render();
 
-$('#colls').innerHTML=C.map(c=>`<div class="coll"><h3>${c.n}<small>${c.s}</small></h3>${c.b?`<div class="banner"><img src="${c.b[0]}" alt="${c.n} on a model"><div><b>${c.b[1]}</b><p>${c.b[2]}</p></div></div>`:''}<div class="grid">${c.items.map(([n,t,f])=>`<div class="soon"><div class="ph${c.tall?' tall':''}"><i>Coming soon</i><img src="img/${f}.jpg" alt="${n} mockup" loading="lazy" decoding="async"></div><div class="t"><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></div>`).join('');
+$('#colls').innerHTML=C.map(c=>`<div class="coll"${c.id?` id="${c.id}"`:''}><h3>${c.n}<small>${c.s}</small></h3>${c.b?`<div class="banner"><img src="${c.b[0]}" alt="${c.n} on a model"><div><b>${c.b[1]}</b><p>${c.b[2]}</p></div></div>`:''}<div class="grid">${c.seals?c.items.map((x,i)=>`<button type="button" class="soon seal" data-seal="${i}" aria-haspopup="dialog"><div class="ph"><i>Coming soon</i><img src="img/seal-${x.f}.jpg" alt="${x.n} shirt, back print" loading="lazy" decoding="async"></div><div class="t"><b>${x.n}</b><span>${x.r}</span><em>See the meaning</em></div></button>`).join(''):c.items.map(([n,t,f])=>`<div class="soon"><div class="ph${c.tall?' tall':''}"><i>Coming soon</i><img src="img/${f}.jpg" alt="${n} mockup" loading="lazy" decoding="async"></div><div class="t"><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></div>`).join('');
+
+const box=$('#sealbox');
+document.querySelectorAll('[data-seal]').forEach(b=>b.onclick=()=>{
+ const x=SEALS[+b.dataset.seal];
+ box.innerHTML=`<button class="x" aria-label="Close" autofocus>✕</button><img src="img/seal-${x.f}.jpg" alt="${x.n} shirt, front and back"><div class="in"><h3 id="sealname">${x.n}</h3><p class="rf">${x.r} · Coming soon</p><p class="gr" lang="el">${x.g}</p><p style="margin:4px 0 0">“${x.e.replace(' St. Ignatius of Antioch','')}”${x.f==='katholikos'?' St. Ignatius of Antioch':''}</p><p class="jp" lang="ja">${x.j}</p><p class="jm">${x.m}</p><div class="two"><div><b>What the seal shows</b><p>${x.s}</p></div><div><b>What it means for us</b><p>${x.u}</p></div></div></div>`;
+ box.querySelector('.x').onclick=()=>box.close();
+ box.showModal();box.scrollTop=0;
+});
+box.onclick=e=>{if(e.target===box)box.close()};
 
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const msg=$('#msg'),j=$('#jesus');
