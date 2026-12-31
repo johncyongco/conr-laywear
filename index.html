@@ -101,6 +101,14 @@ header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 .flat img{height:clamp(300px,32vw,410px);width:auto}
 .wide{padding:0 var(--pad);margin-top:44px}.wide img{width:100%;max-height:760px;object-fit:cover;object-position:50% 20%}.wide p{padding-top:14px}
 .flat{margin-top:44px}
+@media(min-width:900px){.row{flex-wrap:wrap;overflow:visible;row-gap:40px;align-items:flex-start}.men{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.men img{width:100%}.men.three{grid-template-columns:repeat(3,1fr)}.men.three img{aspect-ratio:4/5;object-position:50% 12%}.flat{row-gap:44px}.flat img{height:clamp(205px,18.6vw,330px)}}
+.ban{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,24px);padding:0 var(--pad)}
+.ban figure:first-child{grid-area:span 2/span 2}
+.ban img{width:100%;aspect-ratio:1;object-fit:cover}
+.ban b{font-size:22px;font-weight:800;line-height:1.15;display:block;padding:12px 0 2px}.ban figure:first-child b{font-size:32px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(16px,2vw,28px);padding:0 var(--pad);margin-top:44px}
+.duo img{width:100%;aspect-ratio:2/1;object-fit:cover}.duo b{font-size:26px;font-weight:800;display:block;padding-top:12px}
+@media(max-width:899px){.ban{grid-template-columns:repeat(2,1fr)}.ban figure{line-height:1.3}}
 
 .about{background:var(--wall);transition:background-color .6s;display:flex;flex-wrap:wrap}
 .about>img{flex:1 1 420px;min-width:0;width:100%;min-height:440px;max-height:900px;object-fit:cover;object-position:50% 8%}
@@ -194,7 +202,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
   </div></div>
 
   <div><div class="hd"><h2>For the long road</h2><p class="lead">The Pilgrim Collection: scripture on the back, a small cross on the chest. Coming soon.</p></div>
-  <div class="row men" tabindex="0" role="region" aria-label="Pilgrim Collection, worn">
+  <div class="row men three" tabindex="0" role="region" aria-label="Pilgrim Collection, worn">
     <figure><img src="img/m-oldman.jpg" alt="Man by a canal wearing the Put Off the Old Man tee, back print" loading="lazy"><figcaption><b>Put Off the Old Man</b>Ephesians 4:22, black</figcaption></figure>
     <figure><img src="img/m-onebody.jpg" alt="Man by a canal wearing a black tee, back print with the name Jesus" loading="lazy"><figcaption><b>One Body</b>Christ lives in me, black</figcaption></figure>
     <figure><img src="img/m-gold.jpg" alt="Man wearing the gold Never Look Back tee under a black work jacket" loading="lazy"><figcaption><b>Never Look Back</b>Gold, with the CONR work jacket</figcaption></figure>
@@ -213,6 +221,21 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
     <figure><img src="img/f-augustine.jpg" alt="Black tee with a quote on the back" loading="lazy"><figcaption><b>Choose Wisely</b>Quote tee, black</figcaption></figure>
     <figure><img src="img/f-sacred-heart.jpg" alt="Black tee, back print of the Sacred Heart" loading="lazy"><figcaption><b>Sacred Heart</b>Beloved Mentality tee, black</figcaption></figure>
     <figure><img src="img/f-emmaus.jpg" alt="Burgundy tee, back print of the supper at Emmaus" loading="lazy"><figcaption><b>Emmaus</b>Beloved Mentality tee, burgundy</figcaption></figure>
+  </div></div>
+
+  <div id="bandanas"><div class="hd"><h2>Seven seals to tie on</h2><p class="lead">A bandana for each seal: the brush seal inside a rose window, with its Greek verse around the edge. Coming soon.</p></div>
+  <div class="ban">
+    <figure><img src="img/b-seal-christ.jpg" alt="To Live Is Christ bandana with its brush-painted seal" loading="lazy"><figcaption><b>To Live Is Christ</b>Philippians 1:21, white and red</figcaption></figure>
+    <figure><img src="img/b-seal-world.jpg" alt="Not of This World bandana with its brush-painted seal" loading="lazy"><figcaption><b>Not of This World</b>John 18:36, deep blue</figcaption></figure>
+    <figure><img src="img/b-seal-grace.jpg" alt="Hail, Full of Grace bandana with its brush-painted seal" loading="lazy"><figcaption><b>Hail, Full of Grace</b>Luke 1:28, sky blue</figcaption></figure>
+    <figure><img src="img/b-seal-whatever.jpg" alt="Do Whatever He Tells You bandana with its brush-painted seal" loading="lazy"><figcaption><b>Do Whatever He Tells You</b>John 2:5, wine red</figcaption></figure>
+    <figure><img src="img/b-seal-sun.jpg" alt="Clothed with the Sun bandana with its brush-painted seal" loading="lazy"><figcaption><b>Clothed with the Sun</b>Revelation 12:1, gold</figcaption></figure>
+    <figure><img src="img/b-seal-one.jpg" alt="That They May Be One bandana with its brush-painted seal" loading="lazy"><figcaption><b>That They May Be One</b>John 17:11, green</figcaption></figure>
+    <figure><img src="img/b-seal-katholikos.jpg" alt="Katholikos bandana with its brush-painted seal" loading="lazy"><figcaption><b>Katholikos</b>According to the whole, midnight</figcaption></figure>
+  </div>
+  <div class="duo">
+    <figure><img src="img/b-prism.jpg" alt="Watercolour rainbow bandana, open and folded as a headband" loading="lazy"><figcaption><b>CVNNT / Prism</b>Genesis 9:13, the sign of the covenant</figcaption></figure>
+    <figure><img src="img/b-dgnty.jpg" alt="White bandana with gold scrollwork, open and tied as a headband" loading="lazy"><figcaption><b>DGNTY</b>Genesis 1:27, made in His image</figcaption></figure>
   </div></div>
 </section>
 
