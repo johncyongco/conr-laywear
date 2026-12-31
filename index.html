@@ -40,7 +40,7 @@ header a,header button{text-decoration:none;min-height:44px;display:inline-flex;
 .logo{font-size:30px;font-weight:800;gap:11px!important}.mk{width:33px;height:56px;flex:none}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--main);flex:none}
 header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
-@media(max-width:760px){header .wide{display:none}}
+@media(max-width:760px){header .wd{display:none}}
 @media(max-width:479px){#now{display:none}}
 
 .nave{display:flex;gap:clamp(6px,1vw,14px);overflow-x:auto;scrollbar-width:none;padding:6px var(--pad) 0;height:clamp(400px,46vw,590px);position:relative}
@@ -64,12 +64,14 @@ header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 .acts{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin-top:8px}
 
 .shop{background:var(--deep);color:#fff;transition:background-color .6s;display:flex;flex-wrap:wrap}
-.shop .ph{flex:1.1 1 440px;min-width:0;background:#E6E6E6}
-.shop .ph img{width:100%;height:100%;min-height:380px;max-height:780px;object-fit:cover}
+.shop .ph{flex:1.1 1 440px;min-width:0;background:#D9D9D6;position:relative;min-height:clamp(440px,60vw,820px)}
+.shop .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop .ph img.worn{object-position:50% 6%}
 .shop .in{flex:1 1 380px;min-width:0;padding:clamp(36px,5vw,76px) clamp(20px,5vw,76px);display:flex;flex-direction:column;justify-content:center;gap:24px}
 .shop h2{font-size:22px;font-weight:600;letter-spacing:0;line-height:1.3}
-.tees{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tees{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .tees button{border:0;background:none;padding:6px 0;text-align:left;color:#fff;font-size:clamp(38px,4.6vw,62px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.tees button:focus-visible{outline-offset:6px;border-radius:4px}
 .tees [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
 .opts{display:flex;flex-wrap:wrap;gap:9px}
 .opts button{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid #fff;background:none;color:#fff;font-weight:700}
@@ -92,13 +94,19 @@ header nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 .hd{padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:14px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
 .hd h2{font-size:clamp(44px,6.4vw,88px)}.hd p{max-width:400px}
 .row{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad) 12px;align-items:flex-end;scrollbar-color:#B9BAC8 transparent;scrollbar-width:thin}
-.row figure{flex:0 0 min(68vw,300px);scroll-snap-align:start}
-.row img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#EEEFF3}
-.row b{font-size:24px;font-weight:800;line-height:1.15;display:block;padding-top:14px}
-.tri figure{flex:1 0 min(66vw,240px);max-width:400px}.tri figure:nth-child(2){flex-grow:1.25;max-width:480px}
-.tri{justify-content:safe center}.tri img{aspect-ratio:26/42;object-position:50% 0}
-.pil{display:grid;grid-template-columns:minmax(0,1fr)}
-.pil>img{width:100%;max-height:640px;object-fit:cover;object-position:50% 30%}
+.row figure{flex:none;scroll-snap-align:start}
+.row figcaption{width:0;min-width:100%;line-height:1.35}
+.row b{font-size:24px;font-weight:800;line-height:1.15;display:block;padding:14px 0 2px}
+.men img{width:min(68vw,350px);aspect-ratio:2/3;object-fit:cover;background:#E9E6E0}
+.flat img{height:clamp(300px,32vw,410px);width:auto}
+.wide{padding:0 var(--pad);margin-top:44px}.wide img{width:100%;max-height:760px;object-fit:cover;object-position:50% 20%}.wide p{padding-top:14px}
+.flat{margin-top:44px}
+
+.about{background:var(--wall);transition:background-color .6s;display:flex;flex-wrap:wrap}
+.about>img{flex:1 1 420px;min-width:0;width:100%;min-height:440px;max-height:900px;object-fit:cover;object-position:50% 8%}
+.about>div{flex:1.1 1 440px;min-width:0;padding:var(--gap) clamp(20px,6vw,92px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.about h2{font-size:clamp(48px,6.4vw,92px)}
+.about p{max-width:560px}
 
 .sent{position:relative;overflow:hidden}
 .sent>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -125,7 +133,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
 #bag h2{font-size:40px}
 #items{flex:1;overflow:auto}
 .it{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #D5D6E0;line-height:1.3}
-.it img{width:76px;height:92px;object-fit:cover}.it b{font-weight:800}
+.it img{width:76px;height:76px;object-fit:cover}.it b{font-weight:800}
 .q{display:flex;align-items:center;gap:4px}.q button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;font-weight:700}.q span{min-width:24px;text-align:center}
 .sum{display:flex;justify-content:space-between;font-size:24px;font-weight:800}
 #bag small{font-size:16px}
@@ -137,7 +145,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
 <header>
   <a class="logo" href="#top"><img class="mk" alt="" width="33" height="56">CONR</a>
   <a href="#year" id="now"><i class="dot"></i><span id="nowName"></span></a>
-  <nav aria-label="Main"><a class="wide" href="#seven-seals">Seven Seals</a><a href="#shop">Shop</a><a class="wide" href="#soon">Coming soon</a><button type="button" id="openBag" aria-haspopup="dialog"><span>Bag (<span id="count">0</span>)</span></button></nav>
+  <nav aria-label="Main"><a class="wd" href="#seven-seals">Seven Seals</a><a href="#shop">Shop</a><a class="wd" href="#soon">Coming soon</a><a href="#about">About</a><button type="button" id="openBag" aria-haspopup="dialog"><span>Bag (<span id="count">0</span>)</span></button></nav>
 </header>
 <main id="main">
 <section id="seven-seals" aria-label="The Seven Seals">
@@ -149,7 +157,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
 </section>
 
 <section class="shop" id="shop" aria-label="Ready to wear now">
-  <div class="ph"><img id="pImg" src="img/beloved-back.jpg" alt=""></div>
+  <div class="ph"><img id="pImg" class="worn" src="img/m-required-wornback.jpg" alt=""></div>
   <div class="in">
     <h2>Ready to wear now</h2>
     <div class="tees" id="tees" role="group" aria-label="Choose a tee"></div>
@@ -167,26 +175,66 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
 </section>
 
 <section class="soon" id="soon">
-  <div><div class="hd"><h2>Yes. Peace. The way.</h2><p class="lead">FIAT, PAX and VIA: three outer layers, each with a small stitched cross. Coming soon.</p></div>
-  <div class="row tri" tabindex="0" role="region" aria-label="Signature Upperwear">
-    <figure><img src="img/pax.jpg" alt="Man in the charcoal PAX open jacket" loading="lazy"><figcaption><b>PAX</b>Open-front jacket, charcoal</figcaption></figure>
-    <figure><img src="img/fiat.jpg" alt="Man in the ivory FIAT wrap overshirt" loading="lazy"><figcaption><b>FIAT</b>Wrap overshirt, ivory</figcaption></figure>
-    <figure><img src="img/via.jpg" alt="Man in the olive VIA pullover" loading="lazy"><figcaption><b>VIA</b>Short sleeve pullover, olive</figcaption></figure>
+  <div><div class="hd"><h2>Yes. Peace. The way.</h2><p class="lead">FIAT, PAX and VIA: outer layers in linen-look cloth, each with a small cross. Coming soon.</p></div>
+  <div class="row men" tabindex="0" role="region" aria-label="Signature Upperwear">
+    <figure><img src="img/m-fiat.jpg" alt="Man by a canal in the ivory FIAT wrap overshirt" loading="lazy"><figcaption><b>FIAT</b>Wrap overshirt, ivory</figcaption></figure>
+    <figure><img src="img/m-pax.jpg" alt="Man in the charcoal PAX open jacket" loading="lazy"><figcaption><b>PAX</b>Open-front jacket, charcoal</figcaption></figure>
+    <figure><img src="img/m-via.jpg" alt="Man by a canal in the olive VIA pullover, small cross at the back of the neck" loading="lazy"><figcaption><b>VIA</b>Short sleeve pullover, olive</figcaption></figure>
+    <figure><img src="img/m-via-sand.jpg" alt="Man by a canal in the sand VIA pullover, small cross at the back of the neck" loading="lazy"><figcaption><b>VIA</b>Short sleeve pullover, sand</figcaption></figure>
+    <figure><img src="img/m-fiat-back.jpg" alt="Back of the ivory FIAT wrap overshirt" loading="lazy"><figcaption><b>FIAT, back</b>Wrap overshirt, ivory</figcaption></figure>
+  </div>
+  <div class="wide"><img src="img/m-hoodies.jpg" alt="Three hoodies: ivory FIAT with a wrap front, midnight PAX with a gold cross, olive VIA with a folded neck" loading="lazy"><p class="lead"><strong>The vestment hoodie.</strong> FIAT, PAX and VIA, made warmer.</p></div></div>
+
+  <div><div class="hd"><h2>Built on the cornerstone</h2><p class="lead">CONRSTONE: jackets for work, travel and the walk to Mass. Coming soon.</p></div>
+  <div class="row men" tabindex="0" role="region" aria-label="Conrstone jackets">
+    <figure><img src="img/m-stone.jpg" alt="Man by a canal in the stone Conrstone jacket, zipped" loading="lazy"><figcaption><b>Conrstone jacket</b>High collar, stone</figcaption></figure>
+    <figure><img src="img/m-wool.jpg" alt="Man by a canal in a charcoal wool jacket with a small stone emblem" loading="lazy"><figcaption><b>Conrstone wool jacket</b>Slant front, charcoal</figcaption></figure>
+    <figure><img src="img/m-stone-open.jpg" alt="Man wearing the stone jacket open over a black tee with a small cross" loading="lazy"><figcaption><b>Conrstone jacket</b>Worn open over the black cross tee</figcaption></figure>
+    <figure><img src="img/m-stone-req.jpg" alt="Man wearing the stone jacket open over the white Required tee" loading="lazy"><figcaption><b>Conrstone jacket</b>Worn open over Required*</figcaption></figure>
   </div></div>
-  <div><div class="hd"><h2>For the long road</h2><p class="lead">The Pilgrim Collection and two new Beloved Mentality tees. Bold backs, a small cross on the chest. Coming soon.</p></div>
-  <div class="row" id="pilgrim" tabindex="0" role="region" aria-label="Pilgrim Collection and Beloved Mentality tees"></div></div>
+
+  <div><div class="hd"><h2>For the long road</h2><p class="lead">The Pilgrim Collection: scripture on the back, a small cross on the chest. Coming soon.</p></div>
+  <div class="row men" tabindex="0" role="region" aria-label="Pilgrim Collection, worn">
+    <figure><img src="img/m-oldman.jpg" alt="Man by a canal wearing the Put Off the Old Man tee, back print" loading="lazy"><figcaption><b>Put Off the Old Man</b>Ephesians 4:22, black</figcaption></figure>
+    <figure><img src="img/m-onebody.jpg" alt="Man by a canal wearing a black tee, back print with the name Jesus" loading="lazy"><figcaption><b>One Body</b>Christ lives in me, black</figcaption></figure>
+    <figure><img src="img/m-gold.jpg" alt="Man wearing the gold Never Look Back tee under a black work jacket" loading="lazy"><figcaption><b>Never Look Back</b>Gold, with the CONR work jacket</figcaption></figure>
+  </div>
+  <div class="row flat" tabindex="0" role="region" aria-label="Pilgrim Collection and Beloved Mentality tees">
+    <figure><img src="img/f-nlb-green.jpg" alt="Olive tee, back print of a pilgrim on a mountain trail" loading="lazy"><figcaption><b>Never Look Back</b>The trail, olive</figcaption></figure>
+    <figure><img src="img/f-narrow.jpg" alt="Black tee, back print of a steep path to a golden gate" loading="lazy"><figcaption><b>The Narrow Way</b>Matthew 7:14, black</figcaption></figure>
+    <figure><img src="img/f-bled.jpg" alt="Black tee, back print of a crown of thorns" loading="lazy"><figcaption><b>He Bled for You</b>Isaiah 53:5, black</figcaption></figure>
+    <figure><img src="img/f-noreturn.jpg" alt="Black tee, back print of a pilgrim leaving a cave at sunrise" loading="lazy"><figcaption><b>No Return</b>Out of the cave, black</figcaption></figure>
+    <figure><img src="img/f-lust.jpg" alt="Terracotta tee, back print of a runner in Greek style" loading="lazy"><figcaption><b>Give No Room to Lust</b>Hebrews 12:1, terracotta</figcaption></figure>
+    <figure><img src="img/f-nlb-plough.jpg" alt="Ivory tee, back print of a plough and furrow" loading="lazy"><figcaption><b>Never Look Back</b>The plough, Luke 9:62, ivory</figcaption></figure>
+    <figure><img src="img/f-card.jpg" alt="Olive tee, back print with a gold cross in a circle" loading="lazy"><figcaption><b>The Card of No Return</b>Luke 9:62, olive</figcaption></figure>
+    <figure><img src="img/f-repent.jpg" alt="Burgundy tee, back print of the prodigal son" loading="lazy"><figcaption><b>Repent and Be Saved</b>John 16:24, burgundy</figcaption></figure>
+    <figure><img src="img/f-pray.jpg" alt="Black tee, back text Please pray for me" loading="lazy"><figcaption><b>Please Pray for Me</b>I’m desperate for heaven, black</figcaption></figure>
+    <figure><img src="img/f-nlb-gold.jpg" alt="Gold tee, back text Never look back" loading="lazy"><figcaption><b>Never Look Back</b>Luke 9:62, gold</figcaption></figure>
+    <figure><img src="img/f-augustine.jpg" alt="Black tee with a quote on the back" loading="lazy"><figcaption><b>Choose Wisely</b>Quote tee, black</figcaption></figure>
+    <figure><img src="img/f-sacred-heart.jpg" alt="Black tee, back print of the Sacred Heart" loading="lazy"><figcaption><b>Sacred Heart</b>Beloved Mentality tee, black</figcaption></figure>
+    <figure><img src="img/f-emmaus.jpg" alt="Burgundy tee, back print of the supper at Emmaus" loading="lazy"><figcaption><b>Emmaus</b>Beloved Mentality tee, burgundy</figcaption></figure>
+  </div></div>
 </section>
 
-<section class="sent" id="about">
+<section class="about" id="about">
+  <img src="img/m-beloved-worn.jpg" alt="Man by a canal wearing The Beloved Mentality tee under a black work jacket" loading="lazy">
+  <div><h2>Christ Our New Reality</h2>
+  <p class="lead"><strong>That is what CONR stands for.</strong> It expresses a life shaped by Christ: our identity, our choices, and the way we love others.</p>
+  <p>This reality is lived in ordinary days: in our work, relationships, prayer, and the way we treat others. Our clothing is an expression of the faith we seek to live.</p>
+  <p>Through the Pilgrim Collection, The Beloved Mentality, and our signature apparel, CONR gives that faith a visible form. A reminder to put on Christ and carry His love into the world.</p>
+  <a class="pill" href="#shop" style="align-self:flex-start">Start with your pieces</a></div>
+</section>
+
+<section class="sent">
   <img id="floor" alt="">
   <div class="bx" id="sent">
     <h2>Now go, you are sent</h2>
-    <p class="lead">CONR means Christ Our New Reality: a life shaped by Him in our work, our prayer and the way we love others. Mass ends at the door, and the mission starts there. We make clothes for that walk.</p>
+    <p class="lead">Mass ends at the door, and the mission starts there. We make clothes for that walk.</p>
     <form id="nf"><label for="em">Get one message when the seals are ready</label><input id="em" type="email" required autocomplete="email" placeholder="Your email"><button class="pill">Notify me</button><p id="ok" role="status"></p></form>
   </div>
 </section>
 </main>
-<footer><span class="fl"><img class="mkw" alt="" width="40" height="68">© 2026 CONR: Laywear, Expressions of Faith</span><nav aria-label="Footer"><a href="#seven-seals">Seven Seals</a><a href="#shop">Shop</a><a href="#year">The year</a><a href="#soon">Coming soon</a></nav></footer>
+<footer><span class="fl"><img class="mkw" alt="" width="40" height="68">© 2026 CONR: Laywear, Expressions of Faith</span><nav aria-label="Footer"><a href="#seven-seals">Seven Seals</a><a href="#shop">Shop</a><a href="#year">The year</a><a href="#soon">Coming soon</a><a href="#about">About</a></nav></footer>
 
 <dialog id="seal" aria-labelledby="sealname"></dialog>
 <dialog id="bag" aria-labelledby="bagname">
@@ -251,11 +299,11 @@ const SEALS=[
 ];
 const SHORT=['Phil 1:21','John 18:36','Luke 1:28','John 2:5','Rev 12:1','John 17:11','The Creed'];
 const P=[
- {id:'req',name:'Required*',sub:'Classic tee, white',price:650,img:'required',d:'Select what you can’t live without. Only one box stays ticked. White classic tee, John 14:6.'},
- {id:'tbm',name:'The Beloved Mentality',sub:'Oversized tee, ivory',price:750,img:'beloved',d:'The Good Shepherd holds the lamb close, because it is his. Ivory oversized tee.'}];
-const SOON=[['Never Look Back','Graphic tee, olive','nlb-green'],['The Narrow Way','Graphic tee, black','narrow-way'],['Never Look Back (Plough)','Graphic tee, ivory','nlb-plough'],['No Return','Graphic tee, black','no-return'],['Put Off the Old Man','Graphic tee, black','old-man'],['Repent and Be Saved','Graphic tee, burgundy','repent'],['Never Look Back','Graphic tee, gold','nlb-gold'],['One Body','Graphic tee, black','my-body'],['Sacred Heart','Beloved Mentality tee, black','sacred-heart'],['Emmaus','Beloved Mentality tee, burgundy','emmaus']];
+ {id:'req',name:'Required*',sub:'Classic tee, white',price:650,img:'required',v:[['worn','Worn'],['wornback','Worn, back'],['front','Front'],['back','Back']],d:'Select what you can’t live without. Only one box stays ticked. White classic tee, John 14:6.'},
+ {id:'tbm',name:'The Beloved Mentality',sub:'Oversized tee, ivory',price:750,img:'beloved',v:[['worn','Worn'],['front','Front'],['back','Back']],d:'The Good Shepherd holds the lamb close, because it is his. Ivory oversized tee.'}];
+
 const peso=n=>'₱'+n.toLocaleString('en-PH');
-const st={sel:0,season:TODAY,tee:1,side:'back',size:''};
+const st={sel:0,season:TODAY,tee:0,side:'wornback',size:''};
 /* ---------- windows ---------- */
 $('#nave').innerHTML=SEALS.map((x,i)=>`<button type="button" class="win" data-i="${i}" aria-label="${x.n}, ${x.r}"><span class="lancet"><img class="gl" alt=""><img class="sh" src="img/cut-${x.v||x.f}.webp" alt=""${i?' loading="lazy"':''}></span><span class="lb">${SHORT[i]}</span></button>`).join('');
 const wins=[...document.querySelectorAll('.win')];
@@ -287,19 +335,20 @@ const season=k=>{st.season=k;const t=T[k],R=document.documentElement.style;R.set
 document.querySelectorAll('.sea').forEach(b=>b.onclick=()=>season(b.dataset.k));
 /* ---------- shop ---------- */
 $('#tees').innerHTML=P.map((p,i)=>`<button type="button" data-t="${i}">${p.name}</button>`).join('');
-$('#sides').innerHTML=['front','back'].map(s=>`<button type="button" data-s="${s}">${s==='front'?'Front':'Back'}</button>`).join('');
+
 $('#sizes').innerHTML=['XS','S','M','L','XL','2XL'].map(s=>`<button type="button" data-z="${s}">${s}</button>`).join('');
-const shop=()=>{const p=P[st.tee];$('#pImg').src=`img/${p.img}-${st.side}.jpg`;$('#pImg').alt=`${p.name} tee, ${st.side}`;$('#pText').textContent=p.d;
+const pic=(p,v)=>`img/${v.startsWith('worn')?'m':'tee'}-${p.img}-${v}.jpg`;
+const shop=()=>{const p=P[st.tee];$('#sides').innerHTML=p.v.map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${k===st.side}">${n}</button>`).join('');$('#pImg').src=pic(p,st.side);$('#pImg').className=st.side.startsWith('worn')?'worn':'';$('#pImg').alt=st.side==='worn'?`Man by a canal wearing the ${p.name} tee under a black work jacket`:st.side==='wornback'?`Man by a canal wearing the ${p.name} tee, back print`:`${p.name} tee, ${st.side}`;$('#pText').textContent=p.d;
  $('#buy').textContent=st.size?`Add size ${st.size}, ${peso(p.price)}`:`Choose a size, ${peso(p.price)}`;
- document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===st.tee));document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.side));document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===st.size))};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tee=+b.dataset.t;shop()});
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st.side=b.dataset.s;shop()});
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===st.tee));document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===st.size))};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tee=+b.dataset.t;st.side='worn';shop()});
+$('#sides').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.side=b.dataset.s;shop();$(`#sides [data-s="${st.side}"]`).focus()}};
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{st.size=b.dataset.z;shop()});
 /* ---------- bag ---------- */
 let bag=[];try{bag=(JSON.parse(localStorage.getItem('conr-bag')||'[]')||[]).filter(x=>P.some(p=>p.id===x.id))}catch(e){}
 const save=()=>{try{localStorage.setItem('conr-bag',JSON.stringify(bag))}catch(e){}render()};
 const render=()=>{$('#count').textContent=bag.reduce((a,x)=>a+x.q,0);
- $('#items').innerHTML=bag.length?bag.map((x,i)=>{const p=P.find(q=>q.id===x.id);return`<div class="it"><img src="img/${p.img}-back.jpg" alt=""><div><b>${p.name}</b><br>Size ${x.s}<br>${peso(p.price*x.q)}</div><div class="q"><button type="button" data-n="${i}" data-d="-1" aria-label="One less ${p.name}">−</button><span>${x.q}</span><button type="button" data-n="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div></div>`}).join(''):'<p>Your bag is empty.</p>';
+ $('#items').innerHTML=bag.length?bag.map((x,i)=>{const p=P.find(q=>q.id===x.id);return`<div class="it"><img src="img/tee-${p.img}-back.jpg" alt=""><div><b>${p.name}</b><br>Size ${x.s}<br>${peso(p.price*x.q)}</div><div class="q"><button type="button" data-n="${i}" data-d="-1" aria-label="One less ${p.name}">−</button><span>${x.q}</span><button type="button" data-n="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div></div>`}).join(''):'<p>Your bag is empty.</p>';
  $('#sub').textContent=peso(bag.reduce((a,x)=>a+P.find(q=>q.id===x.id).price*x.q,0));
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;bag[i].q+=+b.dataset.d;if(bag[i].q<1)bag.splice(i,1);save()})};
 $('#buy').onclick=()=>{if(!st.size){$('#buy').textContent='Pick a size first';$('#sizes button').focus();return}
@@ -307,9 +356,10 @@ $('#buy').onclick=()=>{if(!st.size){$('#buy').textContent='Pick a size first';$(
 $('#openBag').onclick=()=>show($('#bag'));
 $('#co').onclick=()=>$('#coMsg').textContent=bag.length?'Reserved on this device. We’ll open checkout soon.':'Add a piece first.';
 /* ---------- the rest ---------- */
-$('#pilgrim').innerHTML=SOON.map(([n,t,f])=>`<figure><img src="img/${f}.jpg" alt="${n} tee" loading="lazy"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('');
+
 $('#nf').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Thank you! Sign-ups aren’t open yet, so we haven’t saved your email. Please follow CONR for the date.'};
 cur();shop();render();season(TODAY);
+addEventListener('load',()=>P.forEach(p=>p.v.forEach(([v])=>{new Image().src=pic(p,v)})));
 window.conrLogo=(k,o)=>logo(T[k],o);window.conrYear=d=>churchYear(d).parts.filter(p=>p[1]<=d).pop()[0];
 }
 </script>
