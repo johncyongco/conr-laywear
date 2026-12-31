@@ -60,13 +60,23 @@ http.createServer((q, r) => {
         }
         return send(200, { ok: true });
       }
-      if (path === '/api/list' || path === '/api/resend') {
+      if (path === '/api/list' || path === '/api/resend' || path === '/api/sample') {
         const ok = crypto.timingSafeEqual(hash(String(q.headers.authorization || '').replace(/^Bearer /, '')), hash(KEY));
         if (!ok) return send(over('a' + ip, 20) ? 429 : 401, { ok: false });
         if (path === '/api/resend' && q.method === 'POST') {
           const key = String(j.key || '').trim(); if (!/^re_[\w-]{10,200}$/.test(key)) return send(400, { ok: false, why: 'key' });
           const why = await connect(key).catch(() => 'down'); if (why) return send(400, { ok: false, why });
           sync(); return send(200, status());
+        }
+        if (path === '/api/sample' && q.method === 'POST') { // one sample to one address, wording fixed
+          const to = String(j.to || '').trim().toLowerCase();
+          if (!rs) return send(400, { ok: false, why: 'Connect Resend first.' });
+          if (to.length > 254 || !EMAIL.test(to)) return send(400, { ok: false, why: 'Please check the email address.' });
+          if (over('sample', 10)) return send(429, { ok: false, why: 'That is ten samples this hour. Please wait a little.' });
+          const html = fs.readFileSync(__dirname + '/email.html', 'utf8').replaceAll('{{{RESEND_UNSUBSCRIBE_URL}}}', 'https://conr.brownbox.shop');
+          const m = await call(rs.key, 'POST', '/emails', { from: 'CONR <hello@brownbox.shop>', to: [to], reply_to: to, subject: 'Sample: Hail, Full of Grace is ready', html, text: 'Peace be with you!\n\nYou asked us to tell you when this shirt was ready, and it is.\n\nhttps://conr.brownbox.shop/#seals\n\nThis is a sample.\nCONR: Christ Our New Reality' }).catch(() => null);
+          if (!m) return send(502, { ok: false, why: 'Resend could not be reached.' });
+          return m.ok ? send(200, { ok: true }) : send(502, { ok: false, why: 'Resend said: ' + String(m.data.message || m.status).slice(0, 200) });
         }
         if (path === '/api/resend' && q.method === 'DELETE') { rs = null; fs.rmSync(RF, { force: true }); problem = ''; return send(200, status()); }
         if (q.method === 'GET') return send(200, status());
