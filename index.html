@@ -70,6 +70,7 @@ nav a:hover{color:#fff}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--ol);color:#ece7da;border:0;border-radius:2px;padding:0 24px;height:50px;text-decoration:none;font-weight:700;font-size:15px}
 .cta:hover{background:#4c533c}
 .cta.ghost{background:none;border:1px solid #4a4f40;margin-left:10px}
+@media(max-width:420px){.cta.ghost{margin:10px 0 0}}
 .shots{position:relative}
 .shots{overflow:hidden;border-radius:3px}
 .hero h1,.hero p,.hero .cta{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
@@ -86,7 +87,7 @@ nav a:hover{color:#fff}
     <div>
       <h1>CONR: Laywear<span class="serif">Expressions of Faith</span></h1>
       <p>Clothing for people who carry their faith into ordinary days. Two pieces are ready now; the rest of the collection is on its way.</p>
-      <a class="cta" href="#shop">Shop the drop →</a><a class="cta ghost" href="#soon">See what's next</a>
+      <a class="cta" href="#shop">Shop the drop →</a><a class="cta ghost" href="#seven-seals">The Seven Seals</a>
     </div>
     <figure class="shots" style="margin:0">
       <img class="main" fetchpriority="high" width="800" height="600" src="img/model-required.jpg" alt="Man by a canal wearing the Required tee, back print with checklist">
@@ -394,6 +395,7 @@ render();
 
 $('#colls').innerHTML=C.map(c=>`<div class="coll"${c.id?` id="${c.id}"`:''}><h3>${c.n}<small>${c.s}</small></h3>${c.b?`<div class="banner"><img src="${c.b[0]}" alt="${c.n} on a model"><div><b>${c.b[1]}</b><p>${c.b[2]}</p></div></div>`:''}<div class="grid">${c.seals?c.items.map((x,i)=>`<button type="button" class="soon seal" data-seal="${i}" aria-haspopup="dialog"><div class="ph"><i>Coming soon</i><img src="img/seal-${x.f}.jpg" alt="${x.n} shirt, back print" loading="lazy" decoding="async"></div><div class="t"><b>${x.n}</b><span>${x.r}</span><em>See the meaning</em></div></button>`).join(''):c.items.map(([n,t,f])=>`<div class="soon"><div class="ph${c.tall?' tall':''}"><i>Coming soon</i><img src="img/${f}.jpg" alt="${n} mockup" loading="lazy" decoding="async"></div><div class="t"><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></div>`).join('');
 
+if(location.hash==='#seven-seals')addEventListener('load',()=>document.getElementById('seven-seals').scrollIntoView());
 const box=$('#sealbox');
 document.querySelectorAll('[data-seal]').forEach(b=>b.onclick=()=>{
  const x=SEALS[+b.dataset.seal];
