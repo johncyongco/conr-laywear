@@ -102,6 +102,7 @@ header nav{display:flex;gap:clamp(12px,2.4vw,34px)}
 .cg{align-items:start}.pc img.bd{object-fit:contain;background:linear-gradient(rgb(222, 225, 232),rgb(211, 214, 221))}
 .fd .pi{background:#fff}.fd img{opacity:.42;filter:grayscale(.55)}
 .in2 p:not([role]){font-weight:400}
+.cl{display:flex;flex-wrap:wrap;gap:8px}.cl button{border:2px solid #1A1B2E;background:#fff;color:#1A1B2E;padding:9px 16px}.cl button[aria-pressed=true]{background:#1A1B2E;color:#fff}#seal>img{aspect-ratio:1600/857}
 .gal.st{grid-template-columns:1fr!important}#seal .gal.st img{height:auto;max-height:none;object-fit:contain}
 .pc{display:block;width:100%;border:0;background:none;padding:0;text-align:left;text-decoration:none;color:inherit;line-height:1.35}
 .pc .pi{display:block;position:relative;background:#E9E9EC;aspect-ratio:4/5;overflow:hidden;margin-bottom:12px}
@@ -295,7 +296,7 @@ const logo=(t,o)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://w
 const SEALS=[
  {f:'christ',v:'christ-white',n:'To Live Is Christ',r:'Philippians 1:21',g:'ἐμοὶ γὰρ τὸ ζῆν Χριστός',e:'For to me, to live is Christ',j:'生きがい<br>生きるとはキリスト',m:'Ikigai: what makes life worth living. To live is Christ.',s:'Zeta, for “to live”, is painted first. One red stroke turns it into chi, for “Christ”. Together they form an hourglass: the time we are given, with Him at the centre.',u:'Christ is not one part of life. He is the reason for it. Paul wrote this in chains, so it is a purpose nothing can take away.'},
  {f:'world',n:'Not of This World',r:'John 18:36',g:'οὐκ ἐκ τοῦ κόσμου τούτου',e:'Not of this world',j:'この世に属さず',m:'Not belonging to this world.',s:'The circle is the world. Two taus make a cross rising out of it, and its stem never touches the bottom: in the world, but not resting on it.',u:'We live, work and love people here, but our home and our King are elsewhere. Set apart, then sent.'},
- {f:'grace',n:'Hail, Full of Grace',r:'Luke 1:28',g:'χαῖρε, κεχαριτωμένη, ὁ κύριος μετὰ σοῦ',e:'Hail, full of grace, the Lord is with you',j:'恵みに満ちた方<br>主はあなたとともに',m:'You who are full of grace. The Lord is with you.',s:'A figure of Mary. The circle is her halo with a star inside, and mu is her mantle. The long stem of kappa, for “Lord”, comes down to rest at her heart.',u:'Before Mary did anything, she was graced. God’s gift comes first, and our yes is the answer.'},
+ {f:'grace',v:'grace-blue',c:[['grace-blue','Blue, white print'],['grace-blue-black','Blue, black print'],['grace-white','White'],['grace','Black']],n:'Hail, Full of Grace',r:'Luke 1:28',g:'χαῖρε, κεχαριτωμένη, ὁ κύριος μετὰ σοῦ',e:'Hail, full of grace, the Lord is with you',j:'恵みに満ちた方<br>主はあなたとともに',m:'You who are full of grace. The Lord is with you.',s:'A figure of Mary. The circle is her halo with a star inside, and mu is her mantle. The long stem of kappa, for “Lord”, comes down to rest at her heart.',u:'Before Mary did anything, she was graced. God’s gift comes first, and our yes is the answer.'},
  {f:'whatever',n:'Do Whatever He Tells You',r:'John 2:5',g:'ὅ τι ἂν λέγῃ ὑμῖν, ποιήσατε',e:'Do whatever he tells you',j:'何でもこの人の<br>言うとおりにしてください',m:'Please do whatever this person says.',s:'Upsilon, for “you”, is an open cup. Above it is a host marked with a cross. It all stands on pi, for “do”, drawn as a table.',u:'Mary’s last recorded words in the Gospels point away from herself and to Jesus. The servants obeyed, and water became wine.'},
  {f:'sun',n:'Clothed with the Sun',r:'Revelation 12:1',g:'γυνὴ περιβεβλημένη τὸν ἥλιον',e:'A woman clothed with the sun',j:'一人の女が<br>身に太陽をまとい',m:'A woman clothed with the sun.',s:'Four letters fit inside her robe. The red circle is the sun, the crescent under her feet is sigma for “moon”, and twelve stars crown her.',u:'Catholics see Mary here, and also the Church. The light she wears is God’s own, and He wants to give it to us.'},
  {f:'one',n:'That They May Be One',r:'John 17:11',g:'ἵνα ὦσιν ἓν καθὼς ἡμεῖς',e:'That they may be one as we are',j:'わたしたちのように<br>彼らも一つとなるため',m:'So that they too may be one, like us.',s:'Omega is the great circle. On top, eta, for “we”, is two posts joined by one beam: the Father and the Son. Where the beam crosses the stem, a cross appears.',u:'Our unity is not just getting along. It should look like the love of the Father and the Son.'},
@@ -321,7 +322,8 @@ wins.forEach((b,i)=>b.onclick=()=>i===st.sel?meaning():pick(i));
 const show=d=>{d.showModal();d.scrollTop=0;document.body.classList.add('lock')};
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>document.body.classList.remove('lock'));d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}else if(e.target.closest('.x'))d.close()}});
 function meaning(){const x=SEALS[st.sel],k=x.f==='katholikos';
- $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><img src="img/seal-${x.v||x.f}.jpg" alt="${x.n} shirt, front and back"><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${x.r}</b>, coming soon</p><p class="gr" lang="el">${x.g}</p><p class="lead">“${x.e.replace(' St. Ignatius of Antioch','')}”${k?' St. Ignatius of Antioch':''}</p><p class="jp" lang="ja">${x.j}</p><p>${x.m}</p><div class="two"><div><b>What the seal shows</b><p>${x.s}</p></div><div><b>What it means for us</b><p>${x.u}</p></div></div>${waitForm('The Seven Seals: '+x.n)}</div>`;
+ $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><img src="img/seal-${x.v||x.f}.jpg" alt="${x.n} shirt, front and back"><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${x.r}</b>, coming soon</p>${x.c?`<div class="cl" role="group" aria-label="Shirt colour">${x.c.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${!i}">${c[1]}</button>`).join('')}</div>`:''}<p class="gr" lang="el">${x.g}</p><p class="lead">“${x.e.replace(' St. Ignatius of Antioch','')}”${k?' St. Ignatius of Antioch':''}</p><p class="jp" lang="ja">${x.j}</p><p>${x.m}</p><div class="two"><div><b>What the seal shows</b><p>${x.s}</p></div><div><b>What it means for us</b><p>${x.u}</p></div></div>${waitForm('The Seven Seals: '+x.n+(x.c?', '+x.c[0][1]:''))}</div>`;
+ if(x.c)$('#seal .cl').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=x.c[b.dataset.c],m=$('#seal>img');m.src=`img/seal-${c[0]}.jpg`;m.alt=`${x.n} shirt, ${c[1]}, front and back`;$('#seal .nf').dataset.item='The Seven Seals: '+x.n+', '+c[1];document.querySelectorAll('#seal [data-c]').forEach(q=>q.setAttribute('aria-pressed',q===b))};
  show($('#seal'))}
 /* ---------- season ---------- */
 const NAMES=['advent','christmas','lent','easter','pentecost','ordinary'];
@@ -368,18 +370,18 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('.nf');if(
 
 /* ---------- browse the collections ---------- */
 const FADE=['upperwear','conrstone']; /* shown faded, waitlist only */
-const HIDE=['pilgrim','Sacred Heart','Emmaus']; /* collections or items hidden for now: take a name out to show it again */
+const HIDE=['pilgrim','Sacred Heart','Emmaus','CVNNT','DGNTY']; /* collections or items hidden for now: take a name out to show it again */
 const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your bag.','m-required-wornback','50% 25%'],
 ['seals','The Seven Seals','Seven tees, each with a brush-painted seal made from its Greek verse.','cut-christ-white','ct'],
 ['upperwear','Signature Upperwear','Yes, peace, the way. Outer layers in linen-look cloth, each with a small cross.','m-fiat','50% 10%'],
 ['conrstone','Conrstone','Built on the cornerstone: jackets for work, travel and the walk to Mass.','m-stone','50% 10%'],
 ['pilgrim','Pilgrim Collection','For the long road: scripture on the back, a small cross on the chest.','m-oldman','50% 25%'],
 ['beloved','The Beloved Mentality','The Good Shepherd holds the lamb close, because it is his.','m-beloved-worn','50% 10%'],
-['bandanas','Bandanas','Tie it on. One for each of the seven seals, then CVNNT and DGNTY.','m-cvnnt','50% 20%'],
+['bandanas','Bandanas','Tie it on. One for each of the seven seals, with its Greek verse around the edge.','b-seal-christ','bd'],
 ['all','Everything','','',''],['soon','Coming soon','Everything we are still making.','','']].filter(c=>!HIDE.includes(c[0]));
 const I=(c,n,d,p,o={})=>({c,n,d,p:[].concat(p),...o});
 const ITEMS=[I('ready','Required*','Classic tee, white, ₱650','m-required-wornback',{t:0,o:'50% 25%'}),I('beloved','The Beloved Mentality','Oversized tee, ivory, ₱750','m-beloved-worn',{t:1,o:'50% 10%'}),
-...SEALS.map((x,i)=>I('seals',x.n,x.r,'cut-'+(x.v||x.f),{s:i,o:'ct'})),
+...SEALS.map((x,i)=>I('seals',x.n,x.r+(x.c?', in blue, white or black':''),'cut-'+(x.v||x.f),{s:i,o:'ct'})),
 I('upperwear','FIAT','Wrap overshirt, ivory',['m-fiat','m-fiat-back'],{m:'“Let it be done.” Mary’s yes in Luke 1:38.'}),I('upperwear','PAX','Open-front jacket, charcoal','m-pax',{m:'Peace.'}),I('upperwear','VIA','Short sleeve pullover, olive','m-via',{m:'The way.'}),I('upperwear','VIA','Short sleeve pullover, sand','m-via-sand',{m:'The way.'}),I('upperwear','The vestment hoodie','FIAT, PAX and VIA, made warmer','m-hoodies'),
 I('conrstone','Conrstone jacket','High collar, stone',['m-stone','m-stone-open','m-stone-req']),I('conrstone','Conrstone wool jacket','Slant front, charcoal','m-wool'),
 I('pilgrim','Put Off the Old Man','Ephesians 4:22, black','m-oldman',{o:'50% 25%'}),I('pilgrim','One Body','Christ lives in me, black','m-onebody',{o:'50% 25%'}),I('pilgrim','Never Look Back','Gold, with the CONR work jacket',['m-gold','f-nlb-gold']),
