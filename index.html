@@ -220,8 +220,9 @@ nav a:hover{color:#fff}
 .soon .t{padding:14px 16px}
 .soon .t b{display:block;font-size:16px}
 .soon .t span{font-size:13px;color:var(--mut)}
-.seal{font:inherit;color:inherit;text-align:left;padding:0;width:100%;display:block;cursor:pointer}
-.seal .ph{aspect-ratio:1/1}
+.seal{font:inherit;color:inherit;text-align:left;padding:0;width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;cursor:pointer}
+.seal .ph{aspect-ratio:1/1;overflow:hidden;flex:none}
+.seal .ph i{z-index:1}
 .seal .ph img{object-position:100% 50%;filter:none;transform:scale(1.08);transform-origin:72% 45%;transition:transform .5s}
 .seal:hover .ph img{transform:scale(1.11)}
 .seal .t em{display:block;font-style:normal;font-size:13px;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
