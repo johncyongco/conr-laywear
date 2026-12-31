@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(26,27,46,.62)}
 </section>
 
 <section class="shop" id="shop" aria-label="Ready to wear now">
-  <div class="ph"><img id="pImg" class="worn" src="img/m-required-wornback.jpg" alt=""></div>
+  <div class="ph"><img id="pImg" src="img/tee-required-back.jpg" alt=""></div>
   <div class="in">
     <h2>Ready to wear now</h2>
     <div class="tees" id="tees" role="group" aria-label="Choose a tee"></div>
@@ -304,11 +304,11 @@ const SEALS=[
 ];
 const SHORT=['Phil 1:21','John 18:36','Luke 1:28','John 2:5','Rev 12:1','John 17:11','The Creed'];
 const P=[
- {id:'req',name:'Required*',sub:'Classic tee, white',price:650,img:'required',v:[['worn','Worn'],['wornback','Worn, back'],['front','Front'],['back','Back']],d:'Select what you can’t live without. Only one box stays ticked. White classic tee, John 14:6.'},
- {id:'tbm',name:'The Beloved Mentality',sub:'Oversized tee, ivory',price:750,img:'beloved',v:[['worn','Worn'],['front','Front'],['back','Back']],d:'The Good Shepherd holds the lamb close, because it is his. Ivory oversized tee.'}];
+ {id:'req',name:'Required*',sub:'Classic tee, white',price:650,img:'required',v:[['back','Back'],['front','Front'],['wornback','Worn, back'],['worn','Worn, front']],d:'Select what you can’t live without. Only one box stays ticked. White classic tee, John 14:6.'},
+ {id:'tbm',name:'The Beloved Mentality',sub:'Oversized tee, ivory',price:750,img:'beloved',v:[['back','Back'],['front','Front'],['worn','Worn, front']],d:'The Good Shepherd holds the lamb close, because it is his. Ivory oversized tee.'}];
 
 const peso=n=>'₱'+n.toLocaleString('en-PH');
-const st={sel:0,season:TODAY,tee:0,side:'wornback',size:''};
+const st={sel:0,season:TODAY,tee:0,side:'back',size:''};
 /* ---------- windows ---------- */
 $('#nave').innerHTML=SEALS.map((x,i)=>`<button type="button" class="win" data-i="${i}" aria-label="${x.n}, ${x.r}"><span class="lancet"><img class="gl" alt=""><img class="sh" src="img/cut-${x.v||x.f}.webp" alt=""${i?' loading="lazy"':''}></span><span class="lb">${SHORT[i]}</span></button>`).join('');
 const wins=[...document.querySelectorAll('.win')];
@@ -347,7 +347,7 @@ const pic=(p,v)=>`img/${v.startsWith('worn')?'m':'tee'}-${p.img}-${v}.jpg`;
 const shop=()=>{const p=P[st.tee];$('#sides').innerHTML=p.v.map(([k,n])=>`<button type="button" data-s="${k}" aria-pressed="${k===st.side}">${n}</button>`).join('');$('#pImg').src=pic(p,st.side);$('#pImg').className=st.side.startsWith('worn')?'worn':'';$('#pImg').alt=st.side==='worn'?`Man by a canal wearing the ${p.name} tee under a black work jacket`:st.side==='wornback'?`Man by a canal wearing the ${p.name} tee, back print`:`${p.name} tee, ${st.side}`;$('#pText').textContent=p.d;
  $('#buy').textContent=st.size?`Add size ${st.size}, ${peso(p.price)}`:`Choose a size, ${peso(p.price)}`;
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===st.tee));document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===st.size))};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tee=+b.dataset.t;st.side='worn';shop()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tee=+b.dataset.t;st.side='back';shop()});
 $('#sides').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.side=b.dataset.s;shop();$(`#sides [data-s="${st.side}"]`).focus()}};
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{st.size=b.dataset.z;shop()});
 /* ---------- bag ---------- */
@@ -371,16 +371,16 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('.nf');if(
 /* ---------- browse the collections ---------- */
 const FADE=['upperwear','conrstone']; /* shown faded, waitlist only */
 const HIDE=['pilgrim','Sacred Heart','Emmaus','CVNNT','DGNTY']; /* collections or items hidden for now: take a name out to show it again */
-const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your bag.','m-required-wornback','50% 25%'],
+const COL=[['ready','Ready to wear','Open now. Pick your size and add it to your bag.','tee-required-card','50% 50%'],
 ['seals','The Seven Seals','Seven tees, each with a brush-painted seal made from its Greek verse.','cut-christ-white','ct'],
 ['upperwear','Signature Upperwear','Yes, peace, the way. Outer layers in linen-look cloth, each with a small cross.','m-fiat','50% 10%'],
 ['conrstone','Conrstone','Built on the cornerstone: jackets for work, travel and the walk to Mass.','m-stone','50% 10%'],
 ['pilgrim','Pilgrim Collection','For the long road: scripture on the back, a small cross on the chest.','m-oldman','50% 25%'],
-['beloved','The Beloved Mentality','The Good Shepherd holds the lamb close, because it is his.','m-beloved-worn','50% 10%'],
+['beloved','The Beloved Mentality','The Good Shepherd holds the lamb close, because it is his.','tee-beloved-card','50% 50%'],
 ['bandanas','Bandanas','Tie it on. One for each of the seven seals, with its Greek verse around the edge.','b-seal-christ','bd'],
 ['all','Everything','','',''],['soon','Coming soon','Everything we are still making.','','']].filter(c=>!HIDE.includes(c[0]));
 const I=(c,n,d,p,o={})=>({c,n,d,p:[].concat(p),...o});
-const ITEMS=[I('ready','Required*','Classic tee, white, ₱650','m-required-wornback',{t:0,o:'50% 25%'}),I('beloved','The Beloved Mentality','Oversized tee, ivory, ₱750','m-beloved-worn',{t:1,o:'50% 10%'}),
+const ITEMS=[I('ready','Required*','Classic tee, white, ₱650','tee-required-card',{t:0,o:'50% 50%'}),I('beloved','The Beloved Mentality','Oversized tee, ivory, ₱750','tee-beloved-card',{t:1,o:'50% 50%'}),
 ...SEALS.map((x,i)=>I('seals',x.n,x.r+(x.c?', in blue, white or black':''),'cut-'+(x.v||x.f),{s:i,o:'ct'})),
 I('upperwear','FIAT','Wrap overshirt, ivory',['m-fiat','m-fiat-back'],{m:'“Let it be done.” Mary’s yes in Luke 1:38.'}),I('upperwear','PAX','Open-front jacket, charcoal','m-pax',{m:'Peace.'}),I('upperwear','VIA','Short sleeve pullover, olive','m-via',{m:'The way.'}),I('upperwear','VIA','Short sleeve pullover, sand','m-via-sand',{m:'The way.'}),I('upperwear','The vestment hoodie','FIAT, PAX and VIA, made warmer','m-hoodies'),
 I('conrstone','Conrstone jacket','High collar, stone',['m-stone','m-stone-open','m-stone-req']),I('conrstone','Conrstone wool jacket','Slant front, charcoal','m-wool'),
@@ -402,7 +402,7 @@ const browse=k=>{const c=COL.find(q=>q[0]===k),L=c?list(k):[];
  $('#cg').innerHTML=c?L.map(x=>`<button type="button" class="pc${fade(x.c)}" data-x="${ITEMS.indexOf(x)}"><span class="pi">${pimg(x.th||x.p[0],x.o)}${tag(open1(x),fade(x.c))}</span><b>${x.n}</b><span>${x.d}</span></button>`).join('')
  :COL.filter(c=>c[0]!=='soon').map(q=>{const l=list(q[0]);return`<a class="pc${fade(q[0])}" href="#${q[0]}"><span class="pi">${q[3]?pimg(q[3],q[4]):pimg('m-via-sand','50% 10%')}${q[0]==='all'?'':tag(l.some(open1),fade(q[0]))}</span><b>${q[1]}</b><span>${l.length} item${l.length>1?'s':''}</span></a>`}).join('')};
 $('#cg').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=ITEMS[b.dataset.x];
- if(open1(x)){st.tee=x.t;st.side=P[x.t].v[1][0]==='wornback'?'wornback':'worn';shop();location.hash='shop';$('#shop').scrollIntoView();return}
+ if(open1(x)){st.tee=x.t;st.side='back';shop();location.hash='shop';$('#shop').scrollIntoView();return}
  if(x.s!==undefined){st.sel=x.s;glass();cur();meaning();return}
  $('#seal').innerHTML=`<button class="x" type="button" aria-label="Close" autofocus>✕</button><div class="bar"></div><div class="gal n${x.p.length}${x.w?' st':''}">${x.p.map(p=>`<img src="${src(p)}" alt="${x.n}, ${x.d}">`).join('')}</div><div class="in"><h2 id="sealname">${x.n}</h2><p><b>${COL.find(c=>c[0]===x.c)[1]}</b>, ${fade(x.c)?'waitlist only':'coming soon'}</p><p class="lead">${x.d}</p>${x.m?`<p>${x.m}</p>`:''}${waitForm(COL.find(c=>c[0]===x.c)[1]+': '+x.n+', '+x.d,fade(x.c))}</div>`;show($('#seal'))};
 const route=()=>{const k=location.hash.slice(1);if(k==='collections'||COL.some(c=>c[0]===k)){browse(k);$('#collections').scrollIntoView();return 1}};
